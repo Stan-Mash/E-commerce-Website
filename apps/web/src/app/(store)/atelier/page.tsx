@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SUPPORT_EMAIL } from "@/lib/supportConfig";
 
-export const metadata: Metadata = { title: "About Us", alternates: { canonical: "/atelier" } };
+export const metadata: Metadata = {
+  title: "Our Story",
+  description: "Elite Style Co. is Nairobi's online fashion and thrift boutique, based at Stanbank House, Moi Avenue. Discover our story, our atelier values, and our commitment to Kenyan style.",
+  alternates: { canonical: "/atelier" },
+};
 
 export default function AboutPage() {
   return (

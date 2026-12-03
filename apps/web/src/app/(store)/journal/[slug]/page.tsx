@@ -72,10 +72,17 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const article = ARTICLES.find((a) => a.slug === params.slug);
   if (!article) return { title: "Article Not Found" };
+  const description = article.body[0]?.slice(0, 160) ?? null;
   return {
     title: article.title,
-    description: article.body[0]?.slice(0, 160) ?? null,
+    description,
     alternates: { canonical: `/journal/${article.slug}` },
+    openGraph: {
+      title: article.title,
+      description: description ?? undefined,
+      type: "article",
+      images: article.image ? [{ url: article.image, width: 1200, height: 630 }] : [],
+    },
   };
 }
 

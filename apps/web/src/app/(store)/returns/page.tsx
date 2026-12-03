@@ -4,6 +4,7 @@ import ReturnRequestForm from "@/components/store/ReturnRequestForm";
 
 export const metadata: Metadata = {
   title: "Returns & Exchanges",
+  description: "Returns and exchanges accepted within 14 days. Free drop-off at our Stanbank House store in Nairobi CBD, or start your return request online.",
   alternates: { canonical: "/returns" },
 };
 

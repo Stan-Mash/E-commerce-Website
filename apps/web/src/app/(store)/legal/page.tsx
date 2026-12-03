@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SUPPORT_PHONE, SUPPORT_EMAIL } from "@/lib/supportConfig";
 
-export const metadata: Metadata = { title: "Privacy, Terms, Cookies & Refunds", alternates: { canonical: "/legal" } };
+export const metadata: Metadata = {
+  title: "Privacy, Terms, Cookies & Refunds",
+  description: "Elite Style Co.'s privacy policy, terms of service, cookie policy, and refund policy. Shop with full confidence at Nairobi's trusted online fashion store.",
+  alternates: { canonical: "/legal" },
+};
 
 const SECTION_STYLE: React.CSSProperties = {
   marginBottom: 48,

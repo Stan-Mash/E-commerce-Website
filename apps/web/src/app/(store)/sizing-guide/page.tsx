@@ -3,7 +3,11 @@ import Link from "next/link";
 import { SUPPORT_WHATSAPP_LINK, SUPPORT_EMAIL } from "@/lib/supportConfig";
 import { ADULT_SIZES, KIDS_SIZES, ADULT_FOOTWEAR, KIDS_FOOTWEAR } from "@/lib/sizeGuide";
 
-export const metadata: Metadata = { title: "Sizing Guide", alternates: { canonical: "/sizing-guide" } };
+export const metadata: Metadata = {
+  title: "Sizing Guide",
+  description: "Find your perfect fit with the Elite Style Co. sizing guide. Detailed size charts for women's, men's and children's clothing and footwear. All sizes in KES pricing.",
+  alternates: { canonical: "/sizing-guide" },
+};
 
 const TH: React.CSSProperties = {
   background: "#f8f7f5",
