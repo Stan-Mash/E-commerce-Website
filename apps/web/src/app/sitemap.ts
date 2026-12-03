@@ -25,10 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const supabase = createPublicSupabaseClient();
       const { data } = await supabase
         .from("products")
-        .select("slug")
+        .select("slug, updated_at")
         .in("status", ["active", "coming_soon"]);
-      productEntries = (data ?? []).map((p: { slug: string }) => ({
+      productEntries = (data ?? []).map((p: { slug: string; updated_at: string | null }) => ({
         url: `${BASE}/products/${p.slug}`,
+        lastModified: p.updated_at ? new Date(p.updated_at) : new Date(),
         changeFrequency: "weekly",
         priority: 0.8,
       }));
