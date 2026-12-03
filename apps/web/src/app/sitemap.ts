@@ -3,7 +3,7 @@ import { createPublicSupabaseClient } from "@/lib/supabase/server";
 import { SITE_URL as BASE } from "@/lib/site";
 
 const STATIC_PATHS = [
-  "", "/products", "/woman", "/man", "/children", "/coming-soon",
+  "", "/products", "/woman", "/man", "/children",
   "/journal", "/atelier", "/sizing-guide", "/returns",
   "/legal", "/contact",
   "/thrifted", "/thrifted/plus-size", "/thrifted/standard",

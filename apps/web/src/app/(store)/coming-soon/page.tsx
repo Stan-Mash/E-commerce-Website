@@ -1,14 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { cache } from "react";
 import type { Metadata } from "next";
 import { createPublicSupabaseClient } from "@/lib/supabase/server";
 import { formatKES } from "@/lib/utils";
-
-export const metadata: Metadata = {
-  title: "Coming Soon",
-  description: "New arrivals landing soon at Elite Style Co. Bags, shoes, coats and more.",
-  alternates: { canonical: "/coming-soon" },
-};
 
 export const revalidate = 60;
 
@@ -37,7 +32,7 @@ interface Row {
   product_images: { url: string; alt: string | null; sort_order: number }[];
 }
 
-async function getComingSoon(): Promise<Row[]> {
+const getComingSoon = cache(async (): Promise<Row[]> => {
   try {
     const supabase = createPublicSupabaseClient();
     const { data } = await supabase
@@ -49,6 +44,16 @@ async function getComingSoon(): Promise<Row[]> {
   } catch {
     return [];
   }
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const products = await getComingSoon();
+  return {
+    title: "Coming Soon",
+    description: "New arrivals landing soon at Elite Style Co. Bags, shoes, coats and more.",
+    alternates: { canonical: "/coming-soon" },
+    ...(products.length === 0 && { robots: { index: false, follow: false } }),
+  };
 }
 
 export default async function ComingSoonPage() {

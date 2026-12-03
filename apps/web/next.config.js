@@ -77,6 +77,14 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Block Google from indexing the Vercel preview URL — canonical already
+        // points to elitestyle.co.ke, but this stops "Alternative page" noise
+        // in Search Console by preventing crawling of the Vercel subdomain.
+        source: "/(.*)",
+        has: [{ type: "host", value: "e-commerce-website-web.vercel.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/(.*)",
         headers: [
           // 6 months, extend after confirming HTTPS-only works across subdomains
