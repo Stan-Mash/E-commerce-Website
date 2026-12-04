@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     title: "Elite Style Co. | Online Fashion & Thrift Store in Nairobi, Kenya",
     description: "Shop women's, men's & children's fashion in Nairobi. KES pricing, M-Pesa checkout, 24-hour delivery across Kenya.",
     url: "/",
+    images: [{ url: "/icons/og-image.png", width: 1200, height: 630, alt: "Elite Style Co. — Nairobi fashion" }],
   },
 };
 
