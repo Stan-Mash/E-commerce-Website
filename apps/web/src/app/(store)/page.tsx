@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     "Shop women's, men's & children's fashion online in Nairobi. New collection + thrift store with 400+ styles. KES pricing, M-Pesa checkout, 24-hour delivery across Kenya.",
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
     title: "Elite Style Co. | Online Fashion & Thrift Store in Nairobi, Kenya",
     description: "Shop women's, men's & children's fashion in Nairobi. KES pricing, M-Pesa checkout, 24-hour delivery across Kenya.",
     url: "/",
