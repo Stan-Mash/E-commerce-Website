@@ -63,6 +63,11 @@ export function trackAddPaymentInfo(value: number, paymentMethod: string): void 
 
 export function trackPurchase(orderRef: string, value: number, items: AnalyticsItem[]): void {
   gtag("event", "purchase", { transaction_id: orderRef, currency: CURRENCY, value, items });
+  const gAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+  const gAdsPurchaseLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL;
+  if (gAdsId && gAdsPurchaseLabel) {
+    gtag("event", "conversion", { send_to: `${gAdsId}/${gAdsPurchaseLabel}`, value, currency: CURRENCY, transaction_id: orderRef });
+  }
   fbq("Purchase", { value, currency: CURRENCY, content_ids: items.map((i) => i.item_id) });
   ttq("CompletePayment", { value, currency: CURRENCY, content_id: orderRef });
 }
