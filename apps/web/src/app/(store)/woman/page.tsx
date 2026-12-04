@@ -99,6 +99,20 @@ export default async function WomanPage() {
           >
             THE WOMAN&apos;S EDIT
           </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-es-mute" style={{ fontFamily: "var(--font-cormorant)", fontSize: 18 }}>
+            Women&apos;s fashion for Nairobi — tailored dresses, blazers, co-ords, skirts and sets designed to move with you. New arrivals every week. KES pricing, M-Pesa checkout, 24-hour delivery across Kenya.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["Dresses", "Blazers", "Co-ords", "Skirts", "Sets", "Tops", "Bags", "Shoes"].map((cat) => (
+              <span
+                key={cat}
+                className="text-[10px] tracking-[.3em] uppercase border border-es-ink/20 px-3 py-1.5 text-es-mute"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {cat}
+              </span>
+            ))}
+          </div>
         </header>
 
         {products.length === 0 ? (
@@ -185,6 +199,35 @@ export default async function WomanPage() {
             })}
           </div>
         )}
+        {/* SEO content block */}
+        <div className="mt-20 pt-10 border-t border-es-bone">
+          <h3
+            className="text-2xl font-bold text-es-ink mb-4"
+            style={{ fontFamily: "var(--font-bodoni)" }}
+          >
+            Women&apos;s Fashion Online in Nairobi
+          </h3>
+          <div className="grid sm:grid-cols-2 gap-8 text-sm leading-relaxed text-es-mute" style={{ fontFamily: "var(--font-inter)" }}>
+            <div>
+              <p className="mb-3">
+                Elite Style Co. stocks women&apos;s clothing across every occasion — from tailored blazers and co-ord sets for the office, to casual dresses and statement bags for the weekend. All pieces are priced in KES with M-Pesa checkout.
+              </p>
+              <p>
+                Based at Shop 35, Stanbank House, Moi Avenue in Nairobi CBD, we offer same-day pickup and 24-hour delivery across Nairobi and nationwide shipping throughout Kenya.
+              </p>
+            </div>
+            <div>
+              <p className="mb-3">
+                Our womenswear collection includes sizes XS–3XL. Not sure of your size? Our{" "}
+                <a href="/sizing-guide" className="text-es-ink underline underline-offset-2">sizing guide</a>{" "}
+                has detailed charts for clothing and footwear.
+              </p>
+              <p>
+                New women&apos;s styles arrive weekly. Browse the full collection or shop by category — dresses, blazers, skirts, tops, bags and shoes — all with free returns within 14 days.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
